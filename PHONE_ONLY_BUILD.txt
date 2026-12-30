@@ -1,0 +1,25 @@
+BUILD NIOS DRIVE USING ONLY YOUR ANDROID PHONE
+================================================
+
+You do not need Android Studio on your phone. GitHub Actions can build the APK on a cloud computer.
+
+1. In Chrome, open https://github.com and create/sign in to a free account.
+2. Create a NEW repository. Name it NIOSDrive and choose Public (easiest for a first build). Do not add a README, .gitignore or licence.
+3. On the new empty repository page, choose Add file > Upload files.
+4. Extract NIOSDrive_Android_Project.zip first using your phone's Files app. Upload the CONTENTS of the NIOSDrive folder, including the hidden .github folder and its workflows/build-apk.yml file. If your file picker hides dot-folders, enable show hidden files or upload the workflow file separately by creating .github/workflows/build-apk.yml in GitHub using Add file > Create new file.
+5. Commit the uploaded files to the main branch.
+6. Open the repository's Actions tab. If prompted, enable GitHub Actions.
+7. Choose "Build NIOS Drive APK" in the workflow list, tap Run workflow, then Run workflow again.
+8. Wait for the workflow to finish successfully. Open the completed run and scroll to Artifacts.
+9. Download "NIOS-Drive-debug-apk". Extract that downloaded ZIP; inside is app-debug.apk.
+10. Open app-debug.apk on your Android device and allow installation from this source if Android asks.
+
+If GitHub's mobile page does not show the Actions workflow:
+- Open Chrome menu (⋮) and enable Desktop site.
+- Refresh the repository page and try Actions again.
+
+IMPORTANT
+- This produces a debug APK for testing, not a Play Store release.
+- Keep the repository private if you do not want the source project public. GitHub Actions is available on private repositories within the plan's usage limits.
+- This is a starter dashboard. 3D car is a stylised approximation, not a factory-accurate scan. Navigation, Bluetooth, live vehicle data and actual audio playback are not connected yet.
+- The current 3D renderer loads Three.js from a CDN, so the installed app needs internet access for the 3D scene to appear.
