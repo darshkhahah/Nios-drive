@@ -1,47 +1,169 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#071326"><title>NIOS Drive</title>
+<meta name="theme-color" content="#061326"><title>NIOS Drive</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#1b4771,#08172c 55%,#040a13);color:#eef6ff;font-family:system-ui,Arial;overflow:hidden}
-.app{height:100dvh;padding:2.2vh 2vw;display:grid;grid-template-rows:8vh 1fr;gap:1.5vh}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.16em;font-size:clamp(15px,2vw,25px)}.brand small{display:block;color:#7dbde9;font-size:9px;letter-spacing:.3em}.clock{font-size:clamp(17px,2.2vw,27px);font-weight:700}.layout{min-height:0;display:grid;grid-template-columns:1.5fr .8fr;gap:1.5vw}.left{display:grid;grid-template-rows:1fr 12vh;gap:1.5vh;min-height:0}.panel{background:linear-gradient(145deg,#132e50dd,#091a31ee);border:1px solid #315477;border-radius:22px;box-shadow:0 16px 40px #0006;overflow:hidden}.carpanel{position:relative;display:flex;flex-direction:column;padding:2.5vh 2vw}.eyebrow{font-size:10px;letter-spacing:.22em;color:#7bdcff}.model{font-size:clamp(20px,2.5vw,32px);font-weight:800}.sub{color:#91aaca;font-size:11px}.view{flex:1;min-height:0;position:relative}canvas{width:100%;height:100%;display:block;touch-action:none}.hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:10px;color:#8ba8c8;white-space:nowrap}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw}.tile{display:flex;flex-direction:column;justify-content:center;padding:10px 15px}.tile small{color:#89a7c8;font-size:10px}.tile b{font-size:clamp(13px,1.4vw,19px);margin-top:4px}.right{display:grid;grid-template-rows:1fr 1fr 1fr;gap:1.5vh;min-height:0}.widget{padding:2vh 1.5vw;display:flex;flex-direction:column}.head{font-size:13px;font-weight:750;display:flex;justify-content:space-between;margin-bottom:12px}.head span{color:#74d6ff;font-size:10px}.map{flex:1;min-height:70px;border-radius:13px;position:relative;background-color:#142e4a;background-image:linear-gradient(32deg,transparent 47%,#3d5c7b 48%,#3d5c7b 50%,transparent 51%),linear-gradient(112deg,transparent 44%,#355371 45%,#355371 47%,transparent 48%),linear-gradient(90deg,transparent 48%,#294663 49%,#294663 51%,transparent 52%),linear-gradient(0deg,transparent 48%,#294663 49%,#294663 51%,transparent 52%);background-size:100% 100%,100% 100%,55px 55px,55px 55px}.pin{position:absolute;left:52%;top:42%;width:13px;height:13px;border-radius:50%;background:#ff647f;border:3px solid white;box-shadow:0 0 0 8px #ff647f33}.maplabel{position:absolute;bottom:8px;left:8px;font-size:9px;background:#07172cdd;padding:5px 7px;border-radius:7px}.songrow{display:flex;align-items:center;gap:12px}.album{height:50px;width:50px;border-radius:12px;background:linear-gradient(135deg,#317da2,#112441);display:grid;place-items:center;font-size:24px}.song b{font-size:13px;display:block}.song small{color:#8fa7c5;font-size:10px}.controls{display:flex;justify-content:center;align-items:center;gap:24px;margin:auto 0 8px}.controls button,.quick button{border:0;color:#e8f4ff;background:transparent;font-size:20px}.controls .play{background:#54aaff;color:#071326;width:39px;height:39px;border-radius:50%;font-size:16px}.progress{height:4px;background:#294260;border-radius:4px}.bar{height:100%;width:0;background:#65caff}.quick{display:flex;gap:8px}.quick button{flex:1;background:#102746;border:1px solid #2b4c72;border-radius:12px;font-size:10px;padding:10px 4px}.quick i{display:block;font-style:normal;font-size:17px;margin-bottom:4px}.openmap{margin-top:9px;width:100%;padding:10px;border:1px solid #3c78a8;border-radius:10px;background:#1b5b8b;color:white;font-weight:800;letter-spacing:.06em}.map{cursor:pointer}
-@media(max-width:700px){.app{padding:10px;grid-template-rows:50px 1fr}.layout{grid-template-columns:1fr;grid-template-rows:1fr auto;overflow:auto}.left{grid-template-rows:minmax(260px,1fr) 68px}.right{grid-template-columns:1fr 1fr;grid-template-rows:140px 140px}.right .music{grid-column:1/-1}.widget{padding:12px}.carpanel{padding:14px}.tiles{gap:6px}.tile{padding:7px}.hint{bottom:2px}}
+:root{--bg:#061326;--panel:#102844;--line:#294a6d;--muted:#92aac5;--cyan:#6bd5ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 35% -10%,#214f7b 0,#0b1e36 48%,#040b15 100%);color:#eff7ff;font-family:system-ui,Arial}
+.app{height:100dvh;padding:2vh 1.8vw;display:grid;grid-template-rows:7vh 1fr;gap:1.3vh}
+header{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:950;letter-spacing:.17em;font-size:clamp(16px,2vw,26px)}.brand small{display:block;color:#7dbde9;font-size:9px;letter-spacing:.34em}.topright{display:flex;align-items:center;gap:22px}.clock{font-size:clamp(17px,2vw,25px);font-weight:750;font-variant-numeric:tabular-nums}.date{font-size:10px;color:var(--muted);text-align:right}
+.layout{min-height:0;display:grid;grid-template-columns:1.52fr .9fr;gap:1.3vw}
+.left{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) 13vh;gap:1.2vh}
+.panel{background:linear-gradient(145deg,#173655eF,#0a1c32f2);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 38px #0005;overflow:hidden}
+.carbox{display:flex;flex-direction:column;padding:2vh 1.8vw;position:relative}.eyebrow{font-size:9px;color:var(--cyan);letter-spacing:.25em}.model{font-size:clamp(20px,2.3vw,31px);font-weight:850}.sub{font-size:10px;color:var(--muted);letter-spacing:.06em}
+.view{position:relative;flex:1;min-height:0}canvas{width:100%;height:100%;display:block;touch-action:none}.hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:9px;color:#91abc7;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8vw}.stat{padding:10px 13px;display:flex;flex-direction:column;justify-content:center}.stat small{color:var(--muted);font-size:9px;letter-spacing:.12em}.stat b{font-size:clamp(16px,1.8vw,24px);font-weight:800;font-variant-numeric:tabular-nums}.stat em{font-size:9px;color:#7ea5c9;font-style:normal}
+.right{min-height:0;display:grid;grid-template-rows:1.05fr .92fr .8fr;gap:1.2vh}.widget{padding:1.6vh 1.3vw;display:flex;flex-direction:column;min-height:0}.whead{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:9px}.whead span{font-size:9px;color:var(--cyan);font-weight:600}
+.map{position:relative;flex:1;min-height:50px;border-radius:12px;background-color:#112a43;background-image:linear-gradient(34deg,transparent 47%,#345575 48%,#345575 50%,transparent 51%),linear-gradient(112deg,transparent 44%,#345575 45%,#345575 47%,transparent 48%),linear-gradient(90deg,transparent 48%,#294966 49%,#294966 51%,transparent 52%),linear-gradient(0deg,transparent 48%,#294966 49%,#294966 51%,transparent 52%);background-size:100% 100%,100% 100%,54px 54px,54px 54px;overflow:hidden}
+.pin{position:absolute;left:50%;top:46%;width:13px;height:13px;border-radius:50%;background:#ff7189;border:3px solid white;box-shadow:0 0 0 8px #ff718933}.maplabel{position:absolute;bottom:7px;left:8px;background:#061326dd;border-radius:6px;padding:5px 7px;font-size:9px;color:#c8def3}
+.btn{border:1px solid #35628d;background:linear-gradient(110deg,#1c5a8a,#17446b);color:white;border-radius:10px;padding:10px;font-size:10px;font-weight:850;letter-spacing:.08em;margin-top:8px}
+.weather{display:flex;align-items:center;gap:12px;flex:1}.weathericon{font-size:34px}.temp{font-size:30px;font-weight:850}.weatherdesc{font-size:11px;color:var(--muted)}.weatherfoot{font-size:9px;color:#8ca8c7}
+.media{display:flex;align-items:center;gap:12px}.album{height:43px;width:43px;border-radius:11px;background:linear-gradient(140deg,#4c9dc3,#112b4a);display:grid;place-items:center;font-size:22px}.mediatxt b{display:block;font-size:12px}.mediatxt small{font-size:9px;color:var(--muted)}.actions{display:flex;gap:7px;margin-top:auto}.actions button{flex:1;padding:9px 4px;background:#102a47;border:1px solid #315478;border-radius:9px;color:#eff7ff;font-size:10px;font-weight:700}
+.quick{display:flex;gap:7px;margin-top:7px}.quick button{flex:1;border:1px solid #2b4c6c;border-radius:9px;background:#102742;color:#eaf5ff;padding:9px 2px;font-size:9px}.quick i{display:block;font-style:normal;font-size:16px;margin-bottom:3px}
+.status{font-size:9px;color:#86a5c6;margin-top:5px;min-height:12px}
+@media(max-width:700px){.app{padding:8px;grid-template-rows:44px 1fr}.layout{grid-template-columns:1fr;grid-template-rows:minmax(400px,1fr) auto;overflow:auto}.left{grid-template-rows:minmax(270px,1fr) 72px}.right{grid-template-columns:1fr 1fr;grid-template-rows:140px 130px}.right .mediaPanel{grid-column:1/-1}.widget{padding:10px}.carbox{padding:12px}.stats{gap:5px}.stat{padding:7px}.hint{font-size:8px}}
 </style></head><body>
-<div class="app"><header class="top"><div class="brand">NIOS DRIVE<small>SMART MEDIA INTERFACE</small></div><div class="clock" id="clock">--:--</div></header>
-<div class="layout"><main class="left"><section class="panel carpanel"><div><div class="eyebrow">YOUR CAR</div><div class="model">GRAND i10 NIOS</div><div class="sub">2023 FACELIFT · POLAR WHITE / BLACK ROOF</div></div><div class="view" id="view"><canvas id="car"></canvas><div class="hint">Drag to rotate · Pinch / wheel to zoom</div></div></section>
-<div class="tiles"><div class="panel tile"><small>TRIP A</small><b>0.0 km</b></div><div class="panel tile"><small>OUTSIDE TEMP</small><b>28°C</b></div><div class="panel tile"><small>DRIVE MODE</small><b>Normal</b></div></div></main>
-<aside class="right"><section class="panel widget"><div class="head">NAVIGATION <span>MAP VIEW</span></div><div class="map" onclick="openMaps()"><div class="pin"></div><div class="maplabel">Tap OPEN MAPS for navigation</div></div><button class="openmap" onclick="openMaps()">OPEN GOOGLE MAPS ↗</button></section>
-<section class="panel widget music"><div class="head">NOW PLAYING <span>MEDIA</span></div><div class="songrow"><div class="album">♫</div><div class="song"><b id="song">Midnight Drive</b><small>Open your installed music player</small></div></div><div class="controls"><button onclick="prev()">⏮</button><button class="play" id="play" onclick="toggle()">▶</button><button onclick="next()">⏭</button></div><div class="progress"><div class="bar" id="bar"></div></div></section>
-<section class="panel widget"><div class="head">VEHICLE <span>QUICK ACCESS</span></div><div class="quick"><button onclick="msg('Live vehicle data needs a compatible OBD-II adapter.')"><i>🚘</i>Vehicle</button><button onclick="openBluetooth()"><i>ᛒ</i>Bluetooth</button><button onclick="openSettings()"><i>⚙</i>Settings</button></div></section></aside></div></div>
+<div class="app">
+<header><div class="brand">NIOS DRIVE<small>PERSONAL CAR INTERFACE · v2.0</small></div><div class="topright"><div><div class="clock" id="clock">--:--</div><div class="date" id="date">---</div></div></div></header>
+<div class="layout">
+<main class="left">
+<section class="panel carbox"><div><div class="eyebrow">YOUR VEHICLE</div><div class="model">GRAND i10 NIOS</div><div class="sub">2023 FACELIFT · POLAR WHITE · ABYSS BLACK ROOF</div></div><div class="view" id="view"><canvas id="car"></canvas><div class="hint">DRAG TO ROTATE 360° · PINCH TO ZOOM</div></div></section>
+<div class="stats">
+<div class="panel stat"><small>GPS SPEED</small><b id="speed">--</b><em>km/h · phone GPS</em></div>
+<div class="panel stat"><small>TRIP A</small><b id="trip">0.0</b><em>km · since app opened</em></div>
+<div class="panel stat"><small>HEADING</small><b id="heading">--</b><em id="headingword">waiting for GPS</em></div>
+<div class="panel stat"><small>LOCATION</small><b id="gps">--</b><em id="gpsstatus">requesting permission</em></div>
+</div>
+</main>
+<aside class="right">
+<section class="panel widget"><div class="whead">NAVIGATION <span>GOOGLE MAPS</span></div><div class="map"><div class="pin"></div><div class="maplabel" id="maplabel">Waiting for location…</div></div><button class="btn" onclick="openMaps()">OPEN GOOGLE MAPS ↗</button></section>
+<section class="panel widget"><div class="whead">LOCAL WEATHER <span>LIVE FORECAST</span></div><div class="weather"><div class="weathericon" id="weathericon">🌤️</div><div><div class="temp" id="temp">--°</div><div class="weatherdesc" id="weatherdesc">Waiting for GPS location</div></div></div><div class="weatherfoot" id="weatherfoot">Weather provided by Open-Meteo</div></section>
+<section class="panel widget mediaPanel"><div class="whead">MEDIA & CAR CONTROLS <span>SHORTCUTS</span></div><div class="media"><div class="album">♫</div><div class="mediatxt"><b>Music player</b><small>Open your installed music app</small></div></div><div class="actions"><button onclick="openMusic()">OPEN MUSIC ▶</button><button onclick="resetTrip()">RESET TRIP ↺</button></div><div class="quick"><button onclick="openBluetooth()"><i>ᛒ</i>Bluetooth</button><button onclick="openSettings()"><i>⚙</i>Settings</button><button onclick="vehicleInfo()"><i>🚘</i>Vehicle data</button></div><div class="status" id="status">GPS speed is not the car's instrument-cluster speed.</div></section>
+</aside></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-const el=document.getElementById('car'), host=document.getElementById('view');
-let renderer,scene,camera,car,drag=false,lastX=0,rot=0,zoom=7;
-function init3d(){if(!window.THREE){host.innerHTML='<div style="display:grid;place-items:center;height:100%;color:#9bb8d8">3D renderer unavailable — connect to internet on first load.</div>';return}
-scene=new THREE.Scene();scene.background=null;camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,2.2,zoom);
-renderer=new THREE.WebGLRenderer({canvas:el,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
-scene.add(new THREE.HemisphereLight(0xd8efff,0x23334c,2));let key=new THREE.DirectionalLight(0xffffff,3);key.position.set(4,7,5);scene.add(key);let rim=new THREE.DirectionalLight(0x3d9dff,2);rim.position.set(-5,3,-4);scene.add(rim);
-car=new THREE.Group();scene.add(car);
-const white=new THREE.MeshStandardMaterial({color:0xe8edf0,metalness:.65,roughness:.27}),black=new THREE.MeshStandardMaterial({color:0x090f18,metalness:.35,roughness:.25}),glass=new THREE.MeshStandardMaterial({color:0x172d43,metalness:.4,roughness:.16}),rubber=new THREE.MeshStandardMaterial({color:0x080b10,roughness:.9}),silver=new THREE.MeshStandardMaterial({color:0x9fb5c7,metalness:.85,roughness:.22}),lamp=new THREE.MeshStandardMaterial({color:0xd9f5ff,emissive:0x7abfff,emissiveIntensity:1.2});
-function box(w,h,d,mat,x,y,z,bevel=0){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);car.add(m);return m}
-function wheel(x,z){let g=new THREE.Group();g.position.set(x,.55,z);let tire=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.24,32),rubber);tire.rotation.z=Math.PI/2;g.add(tire);let rim=new THREE.Mesh(new THREE.CylinderGeometry(.29,.29,.255,24),silver);rim.rotation.z=Math.PI/2;g.add(rim);for(let i=0;i<5;i++){let spoke=new THREE.Mesh(new THREE.BoxGeometry(.045,.48,.045),black);spoke.position.set(0,0,0);spoke.rotation.x=i*Math.PI/5;g.add(spoke)}car.add(g)}
-// Stylised 3D approximation: hatchback proportions, white body and contrasting black roof.
-box(2.25,.62,4.25,white,0,.88,0);box(2.18,.35,1.25,white,0,1.28,-1.48);box(2.12,.35,1.1,white,0,1.28,1.55);
-let cabin=new THREE.Mesh(new THREE.BoxGeometry(1.88,.88,2.25),glass);cabin.position.set(0,1.62,-.02);car.add(cabin);
-let roof=box(1.95,.12,1.95,black,0,2.08,-.05); // black roof panel
-// white pillars and hood
-box(2.22,.08,1.15,white,0,1.26,.95);
-box(2.12,.12,.18,black,0,.91,2.16);box(2.12,.12,.18,black,0,.91,-2.16);
-for(let x of [-1.08,1.08]){box(.12,.12,4.0,black,x,1.15,0);wheel(x,-1.35);wheel(x,1.35)}
-// front grille, lamps and rear details
-box(1.05,.2,.08,black,0,.78,2.17);box(.58,.15,.1,black,0,.82,2.23);
-for(let x of [-.82,.82]){box(.42,.18,.08,lamp,x,1.02,2.14);box(.4,.16,.08,black,x,1.02,-2.14)}
-// ground glow
-let floor=new THREE.Mesh(new THREE.CircleGeometry(3.2,64),new THREE.MeshBasicMaterial({color:0x1d6eb0,transparent:true,opacity:.12}));floor.rotation.x=-Math.PI/2;floor.position.y=.04;scene.add(floor);
-function resize(){let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=zoom;camera.lookAt(0,1,0);camera.updateProjectionMatrix()}window.addEventListener('resize',resize);resize();
-function animate(){requestAnimationFrame(animate);car.rotation.y=rot;renderer.render(scene,camera)}animate();
-el.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(drag){rot+=(e.clientX-lastX)*.012;lastX=e.clientX}});el.addEventListener('pointerup',()=>drag=false);el.addEventListener('wheel',e=>{zoom=Math.max(5,Math.min(10,zoom+e.deltaY*.008));resize()},{passive:true});
+const host=document.getElementById('view'),canvas=document.getElementById('car');
+let renderer,scene,camera,car,rot=-.55,zoom=6.4,drag=false,lastX=0,lastY=0,lastPinch=0;
+function initCar(){
+ if(!window.THREE){host.insertAdjacentHTML('beforeend','<div style="position:absolute;inset:25%;text-align:center;color:#aac5df">3D model needs an internet connection on first load.</div>');return}
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(32,1,.1,100);renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ scene.add(new THREE.HemisphereLight(0xe5f4ff,0x26364a,2.2));
+ const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(4,7,5);scene.add(key);
+ const fill=new THREE.DirectionalLight(0x66baff,1.7);fill.position.set(-5,3,-4);scene.add(fill);
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(3.5,64),new THREE.MeshBasicMaterial({color:0x1a6aa0,transparent:true,opacity:.14}));ground.rotation.x=-Math.PI/2;ground.position.y=.025;scene.add(ground);
+ car=new THREE.Group();scene.add(car);
+ const paint=new THREE.MeshPhysicalMaterial({color:0xf2f3f0,metalness:.34,roughness:.24,clearcoat:.9,clearcoatRoughness:.18});
+ const black=new THREE.MeshStandardMaterial({color:0x080d15,metalness:.28,roughness:.26});
+ const glass=new THREE.MeshPhysicalMaterial({color:0x14283b,metalness:.22,roughness:.13,transparent:true,opacity:.94,clearcoat:.7});
+ const rubber=new THREE.MeshStandardMaterial({color:0x080a0d,roughness:.92});
+ const alloy=new THREE.MeshStandardMaterial({color:0xc6d2dc,metalness:.9,roughness:.2});
+ const chrome=new THREE.MeshStandardMaterial({color:0x8fa7b9,metalness:.9,roughness:.18});
+ const lamp=new THREE.MeshStandardMaterial({color:0xdff7ff,emissive:0x8acbff,emissiveIntensity:1.15});
+ const red=new THREE.MeshStandardMaterial({color:0xa91f2b,emissive:0x3b080b,emissiveIntensity:.3});
+ function mesh(geo,mat,x,y,z,rx=0,ry=0,rz=0,parent=car){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);parent.add(m);return m}
+ function box(w,h,d,mat,x,y,z,rx=0,ry=0,rz=0){return mesh(new THREE.BoxGeometry(w,h,d),mat,x,y,z,rx,ry,rz)}
+ function line(points,mat,r=.012){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));return mesh(new THREE.TubeGeometry(curve,32,r,8,false),mat,0,0,0)}
+ // Body shell: the 2023 Nios compact hatchback silhouette with short overhangs and tall cabin.
+ const side=new THREE.Shape();side.moveTo(-1.91,.42);side.lineTo(-1.91,.83);side.quadraticCurveTo(-1.86,1.02,-1.55,1.08);side.lineTo(-1.02,1.13);side.quadraticCurveTo(-.78,1.57,-.39,1.68);side.lineTo(.55,1.68);side.quadraticCurveTo(.94,1.61,1.12,1.18);side.lineTo(1.67,1.10);side.quadraticCurveTo(1.91,1.04,1.94,.82);side.lineTo(1.91,.42);side.lineTo(-1.91,.42);
+ const bodyGeo=new THREE.ExtrudeGeometry(side,{depth:1.48,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.055,bevelThickness:.055,curveSegments:12});bodyGeo.translate(0,0,-.74);mesh(bodyGeo,paint,0,0,0);
+ // Lower sills, bumpers and front/rear fascia; front is +X.
+ box(3.55,.16,1.43,paint,0,.47,0);box(.18,.27,1.56,black,1.89,.59,0);box(.18,.25,1.56,paint,-1.89,.59,0);
+ box(.12,.13,1.48,black,0,.43,.0);
+ // Black panoramic contrasting roof, roof rails and shark-fin antenna.
+ box(1.32,.09,1.42,black,-.02,1.68,0);
+ for(const z of [-.63,.63]){line([[-.67,1.68,z],[-.52,1.78,z], [.64,1.78,z],[.83,1.65,z]],chrome,.018)}
+ const fin=mesh(new THREE.ConeGeometry(.09,.22,4),black,-.5,1.82,0,0,0,Math.PI/2);fin.scale.set(.8,1,.65);
+ // Windscreens and side glass, divided to show the door/window structure.
+ box(.025,.56,1.23,glass,.84,1.39,0,0,0,-.24);
+ box(.025,.55,1.20,glass,-.83,1.38,0,0,0,.23);
+ for(const z of [-.752,.752]){
+   box(.035,.43,.018,black,-.35,1.42,z,0,0,-.08);
+   box(.035,.43,.018,black,.34,1.42,z,0,0,.08);
+   box(.025,.34,.02,black,-.02,1.43,z);
+   // body-coloured door panels and chrome handles
+   box(.018,.035,.025,chrome,-.2,1.04,z);
+   box(.018,.035,.025,chrome,.53,1.04,z);
+   // wing mirrors
+   box(.2,.11,.18,black,.66,1.32,z*1.14);
+   box(.18,.06,.16,paint,.67,1.36,z*1.14);
+   // rocker panel trim
+   box(1.45,.11,.045,black,-.02,.56,z*1.01);
+ }
+ // Hood contour creases and front bumper's broad black grille.
+ for(const z of [-.48,.48])line([[1.02,1.12,z],[1.42,1.1,z],[1.75,.99,z]],chrome,.009);
+ box(.06,.34,1.06,black,1.94,.78,0);
+ box(.065,.065,.92,chrome,1.98,.79,0);
+ // grille mesh pattern
+ for(let z=-.43;z<=.44;z+=.11)box(.018,.19,.018,chrome,1.985,.78,z);
+ // Projector headlamps and facelift lower Y-style DRL signature.
+ for(const z of [-.55,.55]){
+   box(.09,.18,.42,lamp,1.91,1.02,z,0,0,.06);
+   box(.09,.16,.24,black,1.92,.66,z);
+   line([[1.98,.70,z-.12],[2.0,.78,z],[1.98,.68,z+.13]],lamp,.018);
+   // rear wraparound LED tail lamps
+   box(.1,.25,.34,red,-1.92,.94,z);
+   box(.11,.07,.32,red,-1.95,1.02,z);
+ }
+ // Rear full-width connecting reflector/light bar and spoiler.
+ box(.055,.07,.9,red,-1.96,.88,0);
+ box(.3,.09,1.25,black,-1.68,1.13,0);
+ // Number plates and badges.
+ box(.035,.12,.42,black,2.01,.58,0);
+ box(.035,.1,.42,black,-2.0,.65,0);
+ box(.025,.12,.18,chrome,-2.02,.95,0);
+ // Wheel arches, four tyres, alloy rims and five paired spokes.
+ function wheel(x,z){
+   const g=new THREE.Group();g.position.set(x,.59,z);car.add(g);
+   mesh(new THREE.CylinderGeometry(.37,.37,.22,40),rubber,0,0,0,Math.PI/2,0,0,g);
+   mesh(new THREE.CylinderGeometry(.255,.255,.235,32),alloy,0,0,0,Math.PI/2,0,0,g);
+   mesh(new THREE.CylinderGeometry(.105,.105,.245,24),black,0,0,0,Math.PI/2,0,0,g);
+   for(let i=0;i<10;i++){const a=i*Math.PI/5;const s=box(.045,.36,.035,chrome,0,0,0,0,0,a);s.position.y=Math.cos(a)*.16;s.position.z=Math.sin(a)*.16;s.position.x=.126}
+   for(let i=0;i<5;i++){const a=i*Math.PI*2/5;mesh(new THREE.BoxGeometry(.035,.18,.035),black,.128,Math.cos(a)*.09,Math.sin(a)*.09,0,0,a,g)}
+ }
+ for(const x of [-1.2,1.18])for(const z of [-.78,.78])wheel(x,z);
+ // Door panel seams and rear hatch detailing on both sides.
+ for(const z of [-.755,.755]){
+   line([[-.65,.62,z],[-.65,1.02,z],[-.48,1.09,z]],chrome,.006);
+   line([[.68,.62,z],[.68,1.03,z],[.5,1.09,z]],chrome,.006);
+ }
+ // Camera sees the front and left side by default; user can spin through full 360.
+ function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(4.9,2.55,zoom);camera.lookAt(0,.94,0);camera.updateProjectionMatrix()}
+ window.addEventListener('resize',resize);resize();
+ function animate(){requestAnimationFrame(animate);car.rotation.y=rot;renderer.render(scene,camera)}animate();
+ canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener('pointermove',e=>{if(drag){rot+=(e.clientX-lastX)*.012;lastX=e.clientX;lastY=e.clientY}});
+ canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
+ canvas.addEventListener('wheel',e=>{zoom=Math.max(4.7,Math.min(9,zoom+e.deltaY*.008));resize()},{passive:true});
+ let initialPinch=0;canvas.addEventListener('touchstart',e=>{if(e.touches.length===2)initialPinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)},{passive:true});
+ canvas.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoom=Math.max(4.7,Math.min(9,zoom+(initialPinch-d)*.012));initialPinch=d;resize()}},{passive:true});
 }
-init3d();
-function clock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false})}clock();setInterval(clock,1000);
-let playing=false,n=0;const songs=['Midnight Drive','City Lights','Open Road'];function openMaps(){if(window.NIOS){NIOS.openMaps()}else{location.href='https://www.google.com/maps'}}function openMusic(){if(window.NIOS){NIOS.openMusic()}else{msg('Open your music app on this device.')}}function openBluetooth(){if(window.NIOS){NIOS.openBluetooth()}else{msg('Open Bluetooth settings on this device.')}}function openSettings(){if(window.NIOS){NIOS.openSettings()}else{msg('Open Android settings on this device.')}}function toggle(){openMusic()}function next(){if(window.NIOS){NIOS.notice('Use your music app controls to skip tracks.')}else{msg('Use your music app controls.')}}function prev(){if(window.NIOS){NIOS.notice('Use your music app controls to go back.')}else{msg('Use your music app controls.')}}function msg(s){alert(s)}
+initCar();
+function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});document.getElementById('date').textContent=d.toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'});}tick();setInterval(tick,1000);
+let latitude=null,longitude=null,weatherLoaded=false;
+function updateLocation(speed,lat,lon,bearing,trip){
+ latitude=lat;longitude=lon;document.getElementById('speed').textContent=Math.round(speed);
+ document.getElementById('trip').textContent=trip.toFixed(1);
+ document.getElementById('gps').textContent='READY';document.getElementById('gpsstatus').textContent=lat.toFixed(3)+', '+lon.toFixed(3);
+ document.getElementById('maplabel').textContent='GPS FIX · '+lat.toFixed(3)+', '+lon.toFixed(3);
+ if(bearing>=0){document.getElementById('heading').textContent=Math.round(bearing)+'°';document.getElementById('headingword').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(bearing/45)%8]}
+ if(!weatherLoaded){weatherLoaded=true;loadWeather(lat,lon)}
+}
+function locationStatus(s){document.getElementById('gpsstatus').textContent=s;document.getElementById('gps').textContent='--';document.getElementById('status').textContent=s+' · Tap GPS status to retry.'}
+async function loadWeather(lat,lon){
+ try{const u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto';const r=await fetch(u);const j=await r.json();const c=j.current;if(!c)throw 0;
+ document.getElementById('temp').textContent=Math.round(c.temperature_2m)+'°';
+ const code=c.weather_code;let desc='Clear',icon='☀️';
+ if(code===0){desc='Clear sky';icon='☀️'}else if(code<=3){desc='Partly cloudy';icon='🌤️'}else if(code<=48){desc='Fog';icon='🌫️'}else if(code<=67){desc='Rain';icon='🌧️'}else if(code<=77){desc='Snow';icon='❄️'}else if(code<=82){desc='Rain showers';icon='🌦️'}else if(code<=86){desc='Snow showers';icon='🌨️'}else{desc='Thunderstorm';icon='⛈️'}
+ document.getElementById('weathericon').textContent=icon;document.getElementById('weatherdesc').textContent=desc;document.getElementById('weatherfoot').textContent='Wind '+Math.round(c.wind_speed_10m)+' km/h · Open-Meteo';
+ }catch(e){document.getElementById('weatherdesc').textContent='Weather unavailable';document.getElementById('weatherfoot').textContent='Check internet connection'}
+}
+function openMaps(){if(window.NIOS)NIOS.openMaps(latitude===null?'':String(latitude),longitude===null?'':String(longitude));else window.open('https://maps.google.com','_blank')}
+function openMusic(){if(window.NIOS)NIOS.openMusic()}
+function openBluetooth(){if(window.NIOS)NIOS.openBluetooth()}
+function openSettings(){if(window.NIOS)NIOS.openSettings()}
+function resetTrip(){if(window.NIOS)NIOS.resetTrip();else tripReset()}
+function tripReset(){document.getElementById('trip').textContent='0.0'}
+function vehicleInfo(){if(window.NIOS)NIOS.notice('Live fuel, RPM and engine readings need a compatible Bluetooth OBD-II adapter.')}
+document.getElementById('gpsstatus').addEventListener('click',()=>{if(window.NIOS)NIOS.requestLocation()});
+window.updateLocation=updateLocation;window.locationStatus=locationStatus;window.tripReset=tripReset;
 </script></body></html>
