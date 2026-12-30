@@ -117,7 +117,6 @@ function initCar(){
    mesh(new THREE.CylinderGeometry(.37,.37,.22,40),rubber,0,0,0,Math.PI/2,0,0,g);
    mesh(new THREE.CylinderGeometry(.255,.255,.235,32),alloy,0,0,0,Math.PI/2,0,0,g);
    mesh(new THREE.CylinderGeometry(.105,.105,.245,24),black,0,0,0,Math.PI/2,0,0,g);
-   for(let i=0;i<10;i++){const a=i*Math.PI/5;const s=box(.045,.36,.035,chrome,0,0,0,0,0,a);s.position.y=Math.cos(a)*.16;s.position.z=Math.sin(a)*.16;s.position.x=.126}
    for(let i=0;i<5;i++){const a=i*Math.PI*2/5;mesh(new THREE.BoxGeometry(.035,.18,.035),black,.128,Math.cos(a)*.09,Math.sin(a)*.09,0,0,a,g)}
  }
  for(const x of [-1.2,1.18])for(const z of [-.78,.78])wheel(x,z);
